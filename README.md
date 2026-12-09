@@ -1,221 +1,52 @@
-# =========================================
-# Personal Journal System
-# =========================================
+# Personal Journal Management System | Python
 
-# Import modules
-import os
-from datetime import datetime
+## Overview
 
+A Python console application for writing and managing personal journal entries. The project uses a `JournalManager` class and stores entries in a local text file.
 
-# =========================================
-# Class Creation
-# =========================================
-class JournalManager:
+## Features
 
-    # Constructor Method
-    # Aa function object create thay tyare automatic call thay che
-    def __init__(self):
+- Add a journal entry.
+- Automatically record the current date and time.
+- View saved journal entries.
+- Search journal text for a word.
+- Handle missing journal files and other file-operation errors.
+- Store entries in `journal.txt`.
 
-        # File nu naam store karva mate variable
-        self.filename = "journal.txt"
+## Python Concepts
 
-    # =====================================
-    # Add Entry Function
-    # =====================================
-    def add_entry(self):
+- Object-oriented programming (classes and methods)
+- File handling (append and read modes)
+- Date and time with Python's `datetime` module
+- Exception handling
+- String searching and loops
 
-        try:
+## Project Files
 
-            # User pase thi entry levu
-            entry = input("\nWrite your journal entry: ")
+```text
+proj6---Personal-journal-Managment/
+├── proj6.py
+└── README.md
+```
 
-            # Current date and time levu
-            current_time = datetime.now()
+The application creates `journal.txt` in its working directory when entries are saved.
 
-            # File ne append mode ma open karvu
-            # "a" mode new data add kare che
-            file = open(self.filename, "a")
+## Requirements
 
-            # File ma data write karvu
-            file.write("\n====================\n")
+Python 3. The project uses Python standard-library modules.
 
-            file.write("Date & Time : ")
-            file.write(str(current_time))
-            file.write("\n")
+## How to Run
 
-            file.write("Entry : ")
-            file.write(entry)
-            file.write("\n")
+```bash
+python proj6.py
+```
 
-            # File close karvu
-            file.close()
+Use the displayed menu to add, view, search, or manage journal entries.
 
-            print("\nEntry Saved Successfully!")
+## Privacy Note
 
-        # Error handle karva mate
-        except Exception as e:
-            print("Error:", e)
+Journal entries are stored as plain text on the local computer. Do not use this demonstration project to store passwords or other highly sensitive information.
 
-    # =====================================
-    # View All Entries
-    # =====================================
-    def view_entries(self):
+## Author
 
-        try:
-
-            # File ne read mode ma open karvu
-            # "r" mode file read karva mate use thay che
-            file = open(self.filename, "r")
-
-            # Badho data read karvo
-            data = file.read()
-
-            # File empty che ke nai check karvu
-            if data == "":
-                print("\nJournal is Empty!")
-
-            else:
-                print("\n===== ALL JOURNAL ENTRIES =====")
-                print(data)
-
-            # File close karvu
-            file.close()
-
-        # File na hoy to aa error avse
-        except FileNotFoundError:
-            print("\nJournal File Not Found!")
-
-        except Exception as e:
-            print("Error:", e)
-
-    # =====================================
-    # Search Entry
-    # =====================================
-    def search_entry(self):
-
-        try:
-
-            # Search karva mate word levu
-            word = input("\nEnter word to search: ")
-
-            # File open karvu
-            file = open(self.filename, "r")
-
-            # Badhi lines read karvi
-            lines = file.readlines()
-
-            # Match male che ke nai check karva
-            found = False
-
-            print("\n===== SEARCH RESULT =====")
-
-            # Loop thi badhi lines check karvi
-            for line in lines:
-
-                # Word line ma che ke nai check karvu
-                if word.lower() in line.lower():
-                    print(line.strip())
-
-                    found = True
-
-            # Koi match na male to
-            if found == False:
-                print("No matching entry found!")
-
-            # File close karvu
-            file.close()
-
-        except FileNotFoundError:
-            print("\nJournal File Not Found!")
-
-        except Exception as e:
-            print("Error:", e)
-
-    # =====================================
-    # Delete Entries
-    # =====================================
-    def delete_entries(self):
-
-        try:
-
-            # Confirmation levu
-            confirm = input(
-                "\nDo you want to delete all entries? (yes/no): "
-            )
-
-            # User yes lakhse to delete thase
-            if confirm.lower() == "yes":
-
-                # File exist kare che ke nai check karvu
-                if os.path.exists(self.filename):
-
-                    # File delete karvu
-                    os.remove(self.filename)
-
-                    print("\nAll Entries Deleted Successfully!")
-
-                else:
-                    print("\nFile does not exist!")
-
-            else:
-                print("\nDelete Operation Cancelled!")
-
-        except Exception as e:
-            print("Error:", e)
-
-    # =====================================
-    # Menu Function
-    # =====================================
-    def menu(self):
-
-        # Infinite loop
-        while True:
-
-            print("\n================================")
-            print(" PERSONAL JOURNAL SYSTEM ")
-            print("================================")
-
-            print("1. Add New Entry")
-            print("2. View All Entries")
-            print("3. Search Entry")
-            print("4. Delete All Entries")
-            print("5. Exit")
-
-            # User input
-            choice = input("\nEnter Your Choice: ")
-
-            # Add Entry function call
-            if choice == "1":
-                self.add_entry()
-
-            # View Entries function call
-            elif choice == "2":
-                self.view_entries()
-
-            # Search Entry function call
-            elif choice == "3":
-                self.search_entry()
-
-            # Delete Entry function call
-            elif choice == "4":
-                self.delete_entries()
-
-            # Program exit
-            elif choice == "5":
-                print("\nThank You For Using Journal System")
-                break
-
-            # Invalid choice
-            else:
-                print("\nInvalid Choice! Please Try Again.")
-
-
-# =========================================
-# Object Creation
-# =========================================
-
-# Class nu object banavyu
-obj = JournalManager()
-
-# Menu function call karyu
-obj.menu()
+Parth Patel
