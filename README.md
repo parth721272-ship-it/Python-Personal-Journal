@@ -15,7 +15,7 @@ Object-oriented programming, classes and methods, file handling, Python `datetim
 
 ## Project Structure
 ```text
-proj6---Personal-journal-Managment/
+Python-Personal-Journal/
 ├── proj6.py
 └── README.md
 ```
